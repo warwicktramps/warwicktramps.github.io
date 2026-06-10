@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warwick Trampolining — University of Warwick Trampoline Club</title>
+<meta name="description" content="The University of Warwick Trampolining Club. 5 sessions a week, weekly socials, BUCS & SUTL competitions. All abilities welcome — no trials, ever.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#5b2d8e;
+    --purple-dark:#3e1c66;
+    --pink:#ff4fa3;
+    --yellow:#ffc83d;
+    --teal:#2ec4b6;
+    --ink:#241b35;
+    --paper:#fffdf8;
+    --grey:#6c6580;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(62,28,102,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;}
+  h1,h2,h3,.logo{font-family:'Fredoka',sans-serif;}
+  img{max-width:100%;}
+  a{color:var(--purple);}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,253,248,.92);backdrop-filter:blur(10px);
+    border-bottom:2px solid rgba(91,45,142,.08);
+  }
+  .nav-inner{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .logo{font-weight:700;font-size:1.25rem;color:var(--purple);text-decoration:none;display:flex;align-items:center;gap:8px;}
+  .logo .bounce-dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--pink);animation:bounce 1.4s ease-in-out infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .nav-links{display:flex;gap:6px;flex-wrap:wrap;}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.92rem;color:var(--ink);padding:8px 14px;border-radius:999px;transition:.2s;}
+  .nav-links a:hover{background:var(--purple);color:#fff;}
+  .nav-cta{background:var(--pink);color:#fff !important;}
+  .nav-cta:hover{background:var(--purple) !important;}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    background:linear-gradient(135deg,var(--purple-dark) 0%,var(--purple) 55%,#7b3fb5 100%);
+    color:#fff;position:relative;overflow:hidden;
+  }
+  .hero-inner{max-width:1100px;margin:0 auto;padding:90px 24px 130px;position:relative;z-index:2;text-align:center;}
+  .hero .tagline{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 18px;border-radius:999px;font-weight:600;font-size:.9rem;letter-spacing:.04em;margin-bottom:24px;}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:700;line-height:1.1;margin-bottom:18px;}
+  .hero h1 .accent{color:var(--yellow);}
+  .hero p.sub{max-width:620px;margin:0 auto 36px;font-size:1.15rem;color:rgba(255,255,255,.88);}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;font-family:'Fredoka',sans-serif;padding:14px 30px;border-radius:999px;font-size:1.05rem;transition:transform .15s,box-shadow .15s;}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.2);}
+  .btn-primary{background:var(--pink);color:#fff;}
+  .btn-secondary{background:var(--yellow);color:var(--purple-dark);}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);}
+  /* floating shapes */
+  .shape{position:absolute;border-radius:50%;opacity:.18;animation:floaty 6s ease-in-out infinite;}
+  .shape.s1{width:160px;height:160px;background:var(--yellow);top:8%;left:4%;}
+  .shape.s2{width:90px;height:90px;background:var(--pink);top:55%;right:8%;animation-delay:1.2s;}
+  .shape.s3{width:60px;height:60px;background:var(--teal);bottom:18%;left:14%;animation-delay:2.4s;}
+  .shape.s4{width:120px;height:120px;background:#fff;top:14%;right:18%;animation-delay:.6s;}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+  /* wave */
+  .wave{display:block;width:100%;margin-top:-1px;}
+
+  /* ---------- Stats strip ---------- */
+  .stats{max-width:1000px;margin:-70px auto 0;position:relative;z-index:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;padding:0 24px;}
+  .stat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 20px;text-align:center;border-top:5px solid var(--pink);}
+  .stat:nth-child(2){border-top-color:var(--yellow);}
+  .stat:nth-child(3){border-top-color:var(--teal);}
+  .stat:nth-child(4){border-top-color:var(--purple);}
+  .stat .num{font-family:'Fredoka',sans-serif;font-size:2.1rem;font-weight:700;color:var(--purple);}
+  .stat .lbl{font-size:.92rem;color:var(--grey);font-weight:500;}
+
+  /* ---------- Sections ---------- */
+  section{max-width:1100px;margin:0 auto;padding:80px 24px 20px;}
+  .section-label{color:var(--pink);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;margin-bottom:8px;}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;color:var(--purple-dark);margin-bottom:18px;}
+  .lead{max-width:720px;color:var(--grey);font-size:1.08rem;margin-bottom:36px;}
+
+  /* About cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+  .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;transition:transform .2s;}
+  .card:hover{transform:translateY(-6px);}
+  .card .emoji{font-size:2rem;display:block;margin-bottom:12px;}
+  .card h3{font-size:1.2rem;color:var(--purple);margin-bottom:8px;}
+  .card p{color:var(--grey);font-size:.96rem;}
+
+  /* Sessions */
+  .sessions-wrap{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  table{width:100%;border-collapse:collapse;}
+  th{background:var(--purple);color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;text-align:left;padding:16px 22px;font-size:1rem;}
+  td{padding:15px 22px;border-bottom:1px solid #f0ecf7;font-size:.97rem;}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:#faf7ff;}
+  .pill{display:inline-block;background:#eee6f8;color:var(--purple);font-weight:600;font-size:.8rem;padding:3px 12px;border-radius:999px;}
+  .pill.fun{background:#ffe3f1;color:#c2186b;}
+  .pill.flex{background:#dff7f4;color:#0c7c71;}
+  .note{background:#fff8e6;border-left:4px solid var(--yellow);padding:16px 20px;border-radius:0 12px 12px 0;margin-top:22px;font-size:.95rem;color:#6b5a1e;}
+  .note a{font-weight:600;}
+
+  /* Membership */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;counter-reset:step;}
+  .step{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;position:relative;}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;top:-16px;left:22px;width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 4px 10px rgba(255,79,163,.4);}
+  .step h3{color:var(--purple);font-size:1.1rem;margin:8px 0 6px;}
+  .step p{color:var(--grey);font-size:.94rem;}
+  .price{font-family:'Fredoka',sans-serif;color:var(--pink);font-weight:700;}
+
+  /* Kit checklist */
+  .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px;}
+  .kit-item{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;display:flex;gap:14px;align-items:flex-start;}
+  .kit-item .tick{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:var(--teal);}
+  .kit-item .cross{background:var(--pink);}
+  .kit-item p{font-size:.93rem;color:var(--grey);}
+  .kit-item strong{color:var(--ink);}
+
+  /* Competitions */
+  .comp-band{background:linear-gradient(120deg,var(--purple-dark),var(--purple));border-radius:var(--radius);color:#fff;padding:44px 38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;}
+  .comp-band h3{color:var(--yellow);font-size:1.3rem;margin-bottom:8px;}
+  .comp-band p{color:rgba(255,255,255,.85);font-size:.97rem;}
+
+  /* Exec */
+  .exec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;}
+  .exec-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;text-align:center;transition:transform .2s;}
+  .exec-card:hover{transform:translateY(-5px) rotate(-1deg);}
+  .exec-card .avatar{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.4rem;color:#fff;}
+  .exec-card h3{font-size:1.05rem;color:var(--ink);}
+  .exec-card .role{color:var(--pink);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;}
+
+  /* CTA / contact */
+  .cta{background:linear-gradient(135deg,var(--pink),#ff7ab8);border-radius:var(--radius);color:#fff;text-align:center;padding:60px 30px;margin-top:40px;}
+  .cta h2{color:#fff;}
+  .cta p{max-width:560px;margin:0 auto 28px;color:rgba(255,255,255,.92);}
+  .socials{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px;}
+  .socials a{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:999px;transition:.2s;font-size:.95rem;}
+  .socials a:hover{background:#fff;color:var(--pink);}
+
+  footer{text-align:center;padding:40px 24px 50px;color:var(--grey);font-size:.88rem;}
+  footer a{color:var(--purple);font-weight:600;}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+
+  @media (max-width:640px){
+    .hero-inner{padding:60px 20px 110px;}
+    th,td{padding:12px 14px;font-size:.88rem;}
+    .comp-band{padding:32px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top"><span class="bounce-dot"></span>Warwick Tramps</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#sessions">Sessions</a>
+      <a href="#join">Join</a>
+      <a href="#compete">Compete</a>
+      <a href="#exec">Exec</a>
+      <a class="nav-cta" href="https://www.warwicksu.com/societies-sports/sports-clubs/trampolining/">Sign up</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div><div class="shape s4"></div>
+  <div class="hero-inner">
+    <span class="tagline">University of Warwick Trampolining Club · @WarwickTramps</span>
+    <h1>Life has its ups and downs.<br><span class="accent">We call that bouncing.</span></h1>
+    <p class="sub">One of the friendliest clubs on campus. Five sessions a week, weekly socials, BUCS & SUTL competitions — and absolutely no trials. Whether you've never left the ground or you're a national competitor, there's a trampoline with your name on it.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#join">Join the club</a>
+      <a class="btn btn-secondary" href="#sessions">See session times</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/warwicktramps/">📸 @warwicktramps</a>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path fill="#fffdf8" d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,50 L1440,90 L0,90 Z"/></svg>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="num">5×</div><div class="lbl">sessions every week</div></div>
+  <div class="stat"><div class="num">0</div><div class="lbl">trials — everyone's in</div></div>
+  <div class="stat"><div class="num">2</div><div class="lbl">leagues: BUCS & SUTL</div></div>
+  <div class="stat"><div class="num">∞</div><div class="lbl">socials, tours & good vibes</div></div>
+</div>
+
+<section id="about">
+  <p class="section-label">Why bounce with us?</p>
+  <h2>All abilities. All welcome. All airtime.</h2>
+  <p class="lead">The University of Warwick Trampolining Club is a friendly, social and seriously fun club. Train casually, compete, go on tour, volunteer, or work towards becoming a coach — it's entirely up to you.</p>
+  <div class="cards reveal">
+    <div class="card"><span class="emoji">🤸</span><h3>Beginner friendly</h3><p>Every session is suitable for complete beginners. Our coaches will take you from first bounce to first somersault.</p></div>
+    <div class="card"><span class="emoji">🏆</span><h3>Compete (if you fancy)</h3><p>Everyone is encouraged to compete at any level — no trials, ever. We enter BUCS and the Southern Universities Trampoline League.</p></div>
+    <div class="card"><span class="emoji">🎉</span><h3>Weekly socials</h3><p>Circling at Pop!, meals, bar crawls, trips, and legendary overnight socials at competitions across the south.</p></div>
+    <div class="card"><span class="emoji">🧘</span><h3>Conditioning & flex</h3><p>Optional weekly conditioning and flexibility sessions to keep you bouncing higher for longer.</p></div>
+  </div>
+</section>
+
+<section id="sessions">
+  <p class="section-label">Training</p>
+  <h2>Session times</h2>
+  <p class="lead">All sessions run in the Sport &amp; Wellness Hub, Sports Arena A (downstairs — first door on the right). None are compulsory: come to as many or as few as you like.</p>
+  <div class="sessions-wrap reveal">
+    <table>
+      <thead><tr><th>Day</th><th>Time</th><th>What's on</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Monday</strong></td><td>16:00 – 17:30</td><td><span class="pill">Club session</span></td></tr>
+        <tr><td><strong>Monday</strong></td><td>17:30 – 19:00</td><td><span class="pill fun">Rock up &amp; Play</span></td></tr>
+        <tr><td><strong>Wednesday</strong></td><td>12:00 – 14:00</td><td><span class="pill">Club session</span></td></tr>
+        <tr><td><strong>Wednesday</strong></td><td>14:00 – 15:00</td><td><span class="pill flex">Conditioning &amp; flexibility (Studio 2)</span></td></tr>
+        <tr><td><strong>Thursday</strong></td><td>15:30 – 17:30</td><td><span class="pill">Club session</span></td></tr>
+        <tr><td><strong>Friday</strong></td><td>14:30 – 16:30</td><td><span class="pill">Club session</span></td></tr>
+        <tr><td><strong>Sunday</strong></td><td>14:00 – 16:00</td><td><span class="pill">Club session</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">📅 Sessions must be booked in advance on the <a href="https://sportwarwick.leisurecloud.net/Connect/memberHomePage.aspx">Warwick Sport website</a>. Can't make it after booking? Just let us know and we'll help you cancel.</div>
+</section>
+
+<section id="join">
+  <p class="section-label">Membership</p>
+  <h2>Joining in three bounces</h2>
+  <p class="lead">Once you're a member, attend as many sessions a week as you want — no per-session fees for club sessions.</p>
+  <div class="steps reveal">
+    <div class="step"><h3>Sports Federation Membership</h3><p>The standard Warwick SU sports membership — your ticket into Team Warwick.</p></div>
+    <div class="step"><h3>Club Pass (On Campus)</h3><p>Warwick Sport's club pass for on-campus clubs. <span class="price">£55 online</span> (normally £82).</p></div>
+    <div class="step"><h3>Trampolining Membership</h3><p>Join the club on the SU website. Plus a coaching fee of <span class="price">£15</span> per term (Terms 1 &amp; 2) — reduced to <span class="price">£7.50</span> for first-years in Term 1.</p></div>
+  </div>
+  <h2 style="margin-top:64px;font-size:1.6rem;">What to wear &amp; bring</h2>
+  <div class="kit reveal">
+    <div class="kit-item"><span class="tick">✓</span><p><strong>Yourself + water bottle.</strong> That's the whole kit list. Told you we were friendly.</p></div>
+    <div class="kit-item"><span class="tick">✓</span><p><strong>Comfy clothes, no zips.</strong> Anything you can move freely in.</p></div>
+    <div class="kit-item"><span class="tick">✓</span><p><strong>Socks or trampoline shoes.</strong> Bare feet don't bounce here.</p></div>
+    <div class="kit-item"><span class="tick cross">✗</span><p><strong>Jewellery off, please.</strong> Can't remove it? Bring tape to cover it — it's a safety thing.</p></div>
+  </div>
+</section>
+
+<section id="compete">
+  <p class="section-label">Competitions & tour</p>
+  <h2>From first bounce to BUCS</h2>
+  <div class="comp-band reveal">
+    <div><h3>🥇 BUCS</h3><p>We compete in British Universities &amp; Colleges Sport — representing Team Warwick at the biggest stage in university trampolining.</p></div>
+    <div><h3>🚌 SUTL</h3><p>As part of the Southern Universities Trampoline League we travel to weekend competitions and overnight socials at unis across the south.</p></div>
+    <div><h3>🌍 Tour & more</h3><p>Annual tour, volunteering, coaching qualifications and charity events — the trampoline is just the start.</p></div>
+  </div>
+</section>
+
+<section id="exec">
+  <p class="section-label">Meet the committee</p>
+  <h2>Exec 2025–26</h2>
+  <p class="lead">The people keeping the club bouncing. Questions? Email us or slide into our Instagram DMs.</p>
+  <div class="exec-grid reveal">
+    <div class="exec-card"><div class="avatar" style="background:var(--purple);">FW</div><div class="role">President</div><h3>Franklin Wong</h3></div>
+    <div class="exec-card"><div class="avatar" style="background:var(--pink);">DH</div><div class="role">Vice President</div><h3>Dylan Heywood</h3></div>
+    <div class="exec-card"><div class="avatar" style="background:var(--teal);">LB</div><div class="role">Treasurer</div><h3>Logan Brown</h3></div>
+    <div class="exec-card"><div class="avatar" style="background:var(--yellow);color:var(--purple-dark);">SS</div><div class="role">Charity &amp; Welfare</div><h3>Sarisha Srikanthapalan</h3></div>
+    <div class="exec-card"><div class="avatar" style="background:#7b3fb5;">CW</div><div class="role">Competition Sec</div><h3>Chloe Waller</h3></div>
+    <div class="exec-card"><div class="avatar" style="background:#ff7ab8;">EW</div><div class="role">Media Officer</div><h3>Everest Willis-Carr</h3></div>
+    <div class="exec-card"><div class="avatar" style="background:#0c7c71;">JS</div><div class="role">Social Sec</div><h3>Jenn Spratt</h3></div>
+    <div class="exec-card"><div class="avatar" style="background:var(--purple-dark);">CC</div><div class="role">Social Sec</div><h3>Colin Chong</h3></div>
+  </div>
+
+  <div class="cta reveal" id="contact">
+    <h2>Ready to defy gravity?</h2>
+    <p>Come along to any session — your first bounce is closer than you think. Find us in the Sport &amp; Wellness Hub, or say hi online first.</p>
+    <a class="btn btn-secondary" href="https://www.warwicksu.com/societies-sports/sports-clubs/trampolining/">Join via Warwick SU</a>
+    <div class="socials">
+      <a href="https://www.instagram.com/warwicktramps/">📸 Instagram</a>
+      <a href="https://www.tiktok.com/@warwicktramps">🎵 TikTok</a>
+      <a href="https://www.facebook.com/UniversityofWarwickTrampolineClub/">👍 Facebook</a>
+      <a href="mailto:warwicktrampolining@gmail.com">✉️ Email us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>University of Warwick Trampolining Club · Sport &amp; Wellness Hub, Sports Arena A</p>
+  <p>Affiliated with <a href="https://www.warwicksu.com/societies-sports/sports-clubs/trampolining/">Warwick SU</a> · Follow <a href="https://www.instagram.com/warwicktramps/">@warwicktramps</a> for the latest flips, flops and fixtures.</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
